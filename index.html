@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Louni</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Louni coaches your employees inside ChatGPT, on their own work, and shows leaders which workflows left manual work.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23FFE6A0%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%222%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23A29BDB%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%222%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFE6A0%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23FFF6D6%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23FFE6A0%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%223%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23A29BDB%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFF6D6%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%23FFE6A0%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23A29BDB%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238C84CC%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23A29BDB%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%23FFE6A0%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23A29BDB%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238C84CC%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%225%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23A29BDB%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%23FFE6A0%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%226%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23A29BDB%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23FFE6A0%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23FFE6A0%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFE6A0%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%227%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23A29BDB%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%228%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23FFE6A0%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%228%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23FFE6A0%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFE6A0%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%228%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23A29BDB%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%229%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%23FFE6A0%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%229%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23A29BDB%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238C84CC%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23A29BDB%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%23FFE6A0%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23A29BDB%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2211%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%23FFE6A0%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2211%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%238C84CC%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23A29BDB%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2212%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%23FFE6A0%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238C84CC%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2212%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23A29BDB%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2213%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23FFE6A0%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23A29BDB%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2214%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%231E1B33%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap">
+<style>
+/* Layout: left-aligned editorial column; one live product moment in the hero, quiet sections below. */
+:root {
+  --bg: #f6f6fa; --surface: #ffffff; --ink: #1e1b33; --ink-2: #4a4860; --muted: #6c6a82;
+  --line: #e3e2ec; --accent: #5a4fcf; --accent-ink: #ffffff; --accent-soft: #eeedfb; --moon: #ffe6a0; --ok: #1f8a5b;
+  --f: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --maxw: 1120px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121120; --surface: #1b1a2c; --ink: #f1f0fa; --ink-2: #c4c2da; --muted: #9895b4;
+  --line: #2c2a44; --accent: #8f84f0; --accent-ink: #14122a; --accent-soft: #25224a; --moon: #ffe6a0; --ok: #5fd39a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121120; --surface: #1b1a2c; --ink: #f1f0fa; --ink-2: #c4c2da; --muted: #9895b4;
+  --line: #2c2a44; --accent: #8f84f0; --accent-ink: #14122a; --accent-soft: #25224a; --moon: #ffe6a0; --ok: #5fd39a; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--f); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.px { image-rendering: pixelated; shape-rendering: crispEdges; display: block; }
+h1, h2, h3 { text-wrap: balance; margin: 0; letter-spacing: -0.025em; }
+p { margin: 0; }
+
+/* ---------- top ---------- */
+.top { padding-block: 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; text-decoration: none; letter-spacing: -0.01em; }
+.brand svg { width: 32px; height: 32px; }
+.nav { display: flex; gap: 22px; font-size: 15px; color: var(--ink-2); align-items: center; }
+.nav a { text-decoration: none; }
+.nav a:hover { color: var(--ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1px solid transparent; transition: transform .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { border-color: var(--line); background: var(--surface); }
+.nav .btn { padding: 8px 14px; font-size: 14px; }
+
+/* ---------- hero ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-block: 48px 88px; }
+.hero h1 { font-size: clamp(40px, 5.6vw, 66px); line-height: 1.02; font-weight: 750; letter-spacing: -0.04em; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.lede { margin-top: 22px; font-size: 19px; color: var(--ink-2); max-width: 34em; }
+.ctas { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
+.fine { margin-top: 16px; font-size: 14px; color: var(--muted); }
+
+/* product moment: a ChatGPT-like composer with Louni's bubble */
+.stage { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 26px 22px 84px; min-height: 360px; box-shadow: 0 30px 60px -30px rgba(30, 27, 51, 0.25); min-width: 0; }
+.stage-cap { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+.composer { border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px 12px; background: var(--bg); }
+.draft { font-size: 16px; min-height: 26px; }
+.caret { display: inline-block; width: 2px; height: 1.1em; background: var(--ink); vertical-align: -3px; margin-left: 1px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.tools { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; color: var(--muted); font-size: 13px; }
+.plus { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 18px; color: var(--ink-2); }
+.send { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center; font-size: 15px; }
+.bubble { position: absolute; right: 20px; bottom: 76px; width: min(330px, calc(100% - 40px)); background: #1e1b33; color: #f1f0fa; border-radius: 16px; padding: 14px 16px; font-size: 14.5px; line-height: 1.45; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.5); }
+.bubble::after { content: ""; position: absolute; right: 26px; bottom: -7px; width: 14px; height: 14px; background: #1e1b33; transform: rotate(45deg); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid #4a4572; color: #d6d3f5; }
+.chip.met { background: #2c6b4f; border-color: #2c6b4f; color: #eafff3; }
+.chip.met::before { content: "✓ "; }
+.bacts { display: flex; gap: 8px; margin-top: 12px; }
+.bacts span { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 8px; }
+.bacts .p { background: #8f84f0; color: #14122a; }
+.bacts .s { border: 1px solid #4a4572; color: #d6d3f5; }
+.moon { position: absolute; right: 20px; bottom: 18px; width: 48px; height: 48px; }
+.pill { position: absolute; right: 78px; bottom: 30px; font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--ink-2); }
+
+/* one orchestrated moment: type, pause, bubble, chip ticks */
+@media (prefers-reduced-motion: no-preference) {
+  .stage.play .typed { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; max-width: 0; animation: type 1.8s steps(36) .4s forwards; }
+  .stage.play .bubble { opacity: 0; transform: translateY(8px); animation: rise .4s ease-out 3.1s forwards; }
+  .stage.play .chip.later { animation: tick .3s ease-out 4.6s backwards; }
+  .stage.play .moon { animation: bob 2.4s steps(2) infinite; }
+}
+@keyframes type { to { max-width: 100%; } }
+@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes tick { from { background: transparent; border-color: #4a4572; color: #d6d3f5; } }
+@keyframes bob { 50% { transform: translateY(-3px); } }
+
+/* ---------- sections ---------- */
+section { padding-block: 72px; border-top: 1px solid var(--line); }
+.kicker { font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
+h2 { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; font-weight: 720; max-width: 22em; }
+.intro { margin-top: 14px; color: var(--ink-2); max-width: 40em; font-size: 18px; }
+
+.steps { margin-top: 44px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; counter-reset: s; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.step .n { font-size: 13px; font-weight: 700; color: var(--muted); }
+.step h3 { font-size: 22px; font-weight: 700; }
+.step p { color: var(--ink-2); font-size: 16px; }
+.quote { margin-top: auto; padding-top: 12px; font-size: 14px; color: var(--ink); border-top: 1px dashed var(--line); }
+.quote b { font-weight: 600; }
+
+.leaders { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; margin-top: 40px; }
+.facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.facts li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; }
+.facts .dot { width: 10px; height: 10px; margin-top: 9px; background: var(--accent); }
+.facts b { display: block; font-weight: 650; }
+.facts span { color: var(--ink-2); font-size: 16px; }
+.chart { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 14px; min-width: 0; }
+.chart-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.chart-h .lab { font-size: 14px; color: var(--ink-2); font-weight: 550; }
+.chart-h .num { font-size: 44px; font-weight: 750; letter-spacing: -0.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.chart-h .num small { font-size: 16px; color: var(--muted); font-weight: 500; letter-spacing: 0; margin-left: 4px; }
+.tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: #fff4d6; color: #7a5600; }
+.chart svg { display: block; width: 100%; height: auto; margin-top: 10px; overflow: visible; }
+.chart .g { stroke: var(--line); }
+.chart .a { fill: var(--accent); }
+.chart .b { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1; }
+.chart .t { fill: var(--muted); font: 11px var(--f); }
+.feedrow { margin-top: 12px; font-size: 14px; color: var(--ink-2); display: flex; gap: 10px; align-items: baseline; }
+.feedrow time { color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+.privacy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 40px; margin-top: 36px; }
+.privacy div { padding-top: 16px; border-top: 2px solid var(--ink); }
+.privacy b { display: block; font-size: 18px; font-weight: 680; }
+.privacy p { margin-top: 6px; color: var(--ink-2); font-size: 16px; }
+
+.pilot { background: var(--ink); color: var(--bg); border-radius: 22px; padding: 44px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.pilot h2 { color: var(--bg); }
+.pilot .intro { color: color-mix(in srgb, var(--bg) 78%, transparent); }
+.pilot ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; counter-reset: p; }
+.pilot li { counter-increment: p; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; font-size: 16px; color: color-mix(in srgb, var(--bg) 85%, transparent); }
+.pilot li::before { content: counter(p); font-weight: 700; color: var(--moon); }
+.pilot li b { color: var(--bg); font-weight: 650; }
+.pilot .ctas { margin-top: 26px; }
+.pilot .btn.primary { background: var(--moon); color: #1e1b33; }
+.pilot .fine { color: color-mix(in srgb, var(--bg) 60%, transparent); }
+
+.faq { margin-top: 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.faq details { border-bottom: 1px solid var(--line); padding-block: 16px; }
+.faq summary { cursor: pointer; font-weight: 620; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--muted); font-weight: 400; }
+.faq details[open] summary::after { content: "–"; }
+.faq p { margin-top: 8px; color: var(--ink-2); font-size: 16px; }
+
+footer { padding-block: 40px 56px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+footer .brand { font-size: 16px; color: var(--ink); }
+footer .brand svg { width: 16px; height: 16px; }
+
+@media (max-width: 900px) {
+  .hero, .leaders, .pilot { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 36px; padding-block: 24px 56px; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .nav a:not(.btn) { display: none; }
+  .pilot { padding: 28px 22px; }
+}
+@media (max-width: 640px) {
+  .privacy, .faq { grid-template-columns: minmax(0, 1fr); }
+  section { padding-block: 52px; }
+  .stage { padding: 20px 16px 84px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top" aria-label="Louni home"><svg class="px" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5" y="1" width="6" height="1" fill="#1E1B33"/><rect x="3" y="2" width="2" height="1" fill="#1E1B33"/><rect x="5" y="2" width="4" height="1" fill="#FFE6A0"/><rect x="9" y="2" width="2" height="1" fill="#A29BDB"/><rect x="11" y="2" width="2" height="1" fill="#1E1B33"/><rect x="2" y="3" width="1" height="1" fill="#1E1B33"/><rect x="3" y="3" width="1" height="1" fill="#FFE6A0"/><rect x="4" y="3" width="2" height="1" fill="#FFF6D6"/><rect x="6" y="3" width="4" height="1" fill="#FFE6A0"/><rect x="10" y="3" width="3" height="1" fill="#A29BDB"/><rect x="13" y="3" width="1" height="1" fill="#1E1B33"/><rect x="2" y="4" width="1" height="1" fill="#1E1B33"/><rect x="3" y="4" width="1" height="1" fill="#FFF6D6"/><rect x="4" y="4" width="6" height="1" fill="#FFE6A0"/><rect x="10" y="4" width="1" height="1" fill="#A29BDB"/><rect x="11" y="4" width="1" height="1" fill="#8C84CC"/><rect x="12" y="4" width="1" height="1" fill="#A29BDB"/><rect x="13" y="4" width="1" height="1" fill="#1E1B33"/><rect x="1" y="5" width="1" height="1" fill="#1E1B33"/><rect x="2" y="5" width="8" height="1" fill="#FFE6A0"/><rect x="10" y="5" width="1" height="1" fill="#A29BDB"/><rect x="11" y="5" width="1" height="1" fill="#8C84CC"/><rect x="12" y="5" width="2" height="1" fill="#A29BDB"/><rect x="14" y="5" width="1" height="1" fill="#1E1B33"/><rect x="1" y="6" width="1" height="1" fill="#1E1B33"/><rect x="2" y="6" width="8" height="1" fill="#FFE6A0"/><rect x="10" y="6" width="4" height="1" fill="#A29BDB"/><rect x="14" y="6" width="1" height="1" fill="#1E1B33"/><rect x="1" y="7" width="1" height="1" fill="#1E1B33"/><rect x="2" y="7" width="2" height="1" fill="#FFE6A0"/><rect x="4" y="7" width="1" height="1" fill="#1E1B33"/><rect x="5" y="7" width="3" height="1" fill="#FFE6A0"/><rect x="8" y="7" width="1" height="1" fill="#1E1B33"/><rect x="9" y="7" width="1" height="1" fill="#FFE6A0"/><rect x="10" y="7" width="4" height="1" fill="#A29BDB"/><rect x="14" y="7" width="1" height="1" fill="#1E1B33"/><rect x="1" y="8" width="1" height="1" fill="#1E1B33"/><rect x="2" y="8" width="2" height="1" fill="#FFE6A0"/><rect x="4" y="8" width="1" height="1" fill="#1E1B33"/><rect x="5" y="8" width="3" height="1" fill="#FFE6A0"/><rect x="8" y="8" width="1" height="1" fill="#1E1B33"/><rect x="9" y="8" width="1" height="1" fill="#FFE6A0"/><rect x="10" y="8" width="4" height="1" fill="#A29BDB"/><rect x="14" y="8" width="1" height="1" fill="#1E1B33"/><rect x="1" y="9" width="1" height="1" fill="#1E1B33"/><rect x="2" y="9" width="8" height="1" fill="#FFE6A0"/><rect x="10" y="9" width="2" height="1" fill="#A29BDB"/><rect x="12" y="9" width="1" height="1" fill="#8C84CC"/><rect x="13" y="9" width="1" height="1" fill="#A29BDB"/><rect x="14" y="9" width="1" height="1" fill="#1E1B33"/><rect x="1" y="10" width="1" height="1" fill="#1E1B33"/><rect x="2" y="10" width="8" height="1" fill="#FFE6A0"/><rect x="10" y="10" width="4" height="1" fill="#A29BDB"/><rect x="14" y="10" width="1" height="1" fill="#1E1B33"/><rect x="2" y="11" width="1" height="1" fill="#1E1B33"/><rect x="3" y="11" width="7" height="1" fill="#FFE6A0"/><rect x="10" y="11" width="2" height="1" fill="#8C84CC"/><rect x="12" y="11" width="1" height="1" fill="#A29BDB"/><rect x="13" y="11" width="1" height="1" fill="#1E1B33"/><rect x="2" y="12" width="1" height="1" fill="#1E1B33"/><rect x="3" y="12" width="7" height="1" fill="#FFE6A0"/><rect x="10" y="12" width="1" height="1" fill="#8C84CC"/><rect x="11" y="12" width="2" height="1" fill="#A29BDB"/><rect x="13" y="12" width="1" height="1" fill="#1E1B33"/><rect x="3" y="13" width="2" height="1" fill="#1E1B33"/><rect x="5" y="13" width="4" height="1" fill="#FFE6A0"/><rect x="9" y="13" width="2" height="1" fill="#A29BDB"/><rect x="11" y="13" width="2" height="1" fill="#1E1B33"/><rect x="5" y="14" width="6" height="1" fill="#1E1B33"/></svg>Louni</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#leaders">For leaders</a>
+      <a href="#privacy">Privacy</a>
+      <a class="btn primary" href="#pilot">Request a pilot</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>Your team has ChatGPT. Louni teaches them to use it <em>on their own work</em>.</h1>
+        <p class="lede">A coach that lives inside ChatGPT. It tells people what their prompt is missing, points at the button they need, and turns the work they repeat every week into an automation. Leaders see which workflows left manual work, never anyone's conversations.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#pilot">Request a pilot</a>
+          <a class="btn ghost" href="#how">See how it works</a>
+        </div>
+        <p class="fine">A Chrome extension for chatgpt.com. Nothing to change in your ChatGPT workspace.</p>
+      </div>
+
+      <div class="stage play" aria-label="Louni coaching a prompt inside ChatGPT">
+        <p class="stage-cap">chatgpt.com, Monday morning</p>
+        <div class="composer">
+          <div class="draft"><span class="typed">summarize news about our competitors</span><span class="caret" aria-hidden="true"></span></div>
+          <div class="tools"><span class="plus" aria-hidden="true">+</span><span>Ask anything</span><span class="send" aria-hidden="true">↑</span></div>
+        </div>
+        <div class="bubble" role="note">
+          Good start. Three details would make this answer usable as is.
+          <div class="chips"><span class="chip">Which competitors</span><span class="chip met later">Period</span><span class="chip">Format</span></div>
+          <div class="bacts"><span class="p">Improve</span><span class="s">Keep mine</span></div>
+        </div>
+        <span class="pill">Lv 3 · 4 weeks</span>
+        <div class="moon"><svg class="px" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5" y="1" width="6" height="1" fill="#1E1B33"/><rect x="3" y="2" width="2" height="1" fill="#1E1B33"/><rect x="5" y="2" width="4" height="1" fill="#FFE6A0"/><rect x="9" y="2" width="2" height="1" fill="#A29BDB"/><rect x="11" y="2" width="2" height="1" fill="#1E1B33"/><rect x="2" y="3" width="1" height="1" fill="#1E1B33"/><rect x="3" y="3" width="1" height="1" fill="#FFE6A0"/><rect x="4" y="3" width="2" height="1" fill="#FFF6D6"/><rect x="6" y="3" width="4" height="1" fill="#FFE6A0"/><rect x="10" y="3" width="3" height="1" fill="#A29BDB"/><rect x="13" y="3" width="1" height="1" fill="#1E1B33"/><rect x="2" y="4" width="1" height="1" fill="#1E1B33"/><rect x="3" y="4" width="1" height="1" fill="#FFF6D6"/><rect x="4" y="4" width="6" height="1" fill="#FFE6A0"/><rect x="10" y="4" width="1" height="1" fill="#A29BDB"/><rect x="11" y="4" width="1" height="1" fill="#8C84CC"/><rect x="12" y="4" width="1" height="1" fill="#A29BDB"/><rect x="13" y="4" width="1" height="1" fill="#1E1B33"/><rect x="1" y="5" width="1" height="1" fill="#1E1B33"/><rect x="2" y="5" width="8" height="1" fill="#FFE6A0"/><rect x="10" y="5" width="1" height="1" fill="#A29BDB"/><rect x="11" y="5" width="1" height="1" fill="#8C84CC"/><rect x="12" y="5" width="2" height="1" fill="#A29BDB"/><rect x="14" y="5" width="1" height="1" fill="#1E1B33"/><rect x="1" y="6" width="1" height="1" fill="#1E1B33"/><rect x="2" y="6" width="8" height="1" fill="#FFE6A0"/><rect x="10" y="6" width="4" height="1" fill="#A29BDB"/><rect x="14" y="6" width="1" height="1" fill="#1E1B33"/><rect x="1" y="7" width="1" height="1" fill="#1E1B33"/><rect x="2" y="7" width="2" height="1" fill="#FFE6A0"/><rect x="4" y="7" width="1" height="1" fill="#1E1B33"/><rect x="5" y="7" width="3" height="1" fill="#FFE6A0"/><rect x="8" y="7" width="1" height="1" fill="#1E1B33"/><rect x="9" y="7" width="1" height="1" fill="#FFE6A0"/><rect x="10" y="7" width="4" height="1" fill="#A29BDB"/><rect x="14" y="7" width="1" height="1" fill="#1E1B33"/><rect x="1" y="8" width="1" height="1" fill="#1E1B33"/><rect x="2" y="8" width="2" height="1" fill="#FFE6A0"/><rect x="4" y="8" width="1" height="1" fill="#1E1B33"/><rect x="5" y="8" width="3" height="1" fill="#FFE6A0"/><rect x="8" y="8" width="1" height="1" fill="#1E1B33"/><rect x="9" y="8" width="1" height="1" fill="#FFE6A0"/><rect x="10" y="8" width="4" height="1" fill="#A29BDB"/><rect x="14" y="8" width="1" height="1" fill="#1E1B33"/><rect x="1" y="9" width="1" height="1" fill="#1E1B33"/><rect x="2" y="9" width="8" height="1" fill="#FFE6A0"/><rect x="10" y="9" width="2" height="1" fill="#A29BDB"/><rect x="12" y="9" width="1" height="1" fill="#8C84CC"/><rect x="13" y="9" width="1" height="1" fill="#A29BDB"/><rect x="14" y="9" width="1" height="1" fill="#1E1B33"/><rect x="1" y="10" width="1" height="1" fill="#1E1B33"/><rect x="2" y="10" width="8" height="1" fill="#FFE6A0"/><rect x="10" y="10" width="4" height="1" fill="#A29BDB"/><rect x="14" y="10" width="1" height="1" fill="#1E1B33"/><rect x="2" y="11" width="1" height="1" fill="#1E1B33"/><rect x="3" y="11" width="7" height="1" fill="#FFE6A0"/><rect x="10" y="11" width="2" height="1" fill="#8C84CC"/><rect x="12" y="11" width="1" height="1" fill="#A29BDB"/><rect x="13" y="11" width="1" height="1" fill="#1E1B33"/><rect x="2" y="12" width="1" height="1" fill="#1E1B33"/><rect x="3" y="12" width="7" height="1" fill="#FFE6A0"/><rect x="10" y="12" width="1" height="1" fill="#8C84CC"/><rect x="11" y="12" width="2" height="1" fill="#A29BDB"/><rect x="13" y="12" width="1" height="1" fill="#1E1B33"/><rect x="3" y="13" width="2" height="1" fill="#1E1B33"/><rect x="5" y="13" width="4" height="1" fill="#FFE6A0"/><rect x="9" y="13" width="2" height="1" fill="#A29BDB"/><rect x="11" y="13" width="2" height="1" fill="#1E1B33"/><rect x="5" y="14" width="6" height="1" fill="#1E1B33"/></svg></div>
+      </div>
+    </div>
+
+    <section id="how">
+      <p class="kicker">How it works</p>
+      <h2>One Monday task, three skills, and a workflow that stops being manual.</h2>
+      <p class="intro">Louni coaches on the task the employee is already doing, in the tool they already use. No course, no separate lab.</p>
+      <div class="steps">
+        <article class="step">
+          <span class="n">Step 1: tell</span>
+          <h3>It coaches the prompt being written</h3>
+          <p>When the employee pauses, Louni names what would make the answer usable: who it is about, which period, what format. They fix it themselves, or let Louni fill in the gaps while keeping their words.</p>
+          <p class="quote"><b>Louni:</b> "Good start. Three details would make this answer usable as is."</p>
+        </article>
+        <article class="step">
+          <span class="n">Step 2: show</span>
+          <h3>It points at the button, then waits</h3>
+          <p>A pointer flies to the right control in ChatGPT's own interface, such as <b>+</b> and then <b>Web search</b>, with a one-line reason. It never clicks for them. Then it asks them to open one source and check it.</p>
+          <p class="quote"><b>Louni:</b> "This needs fresh news. Turn on Web search before you send."</p>
+        </article>
+        <article class="step">
+          <span class="n">Step 3: automate</span>
+          <h3>It spots the work that repeats</h3>
+          <p>Louni notices the brief written every Monday and offers a ready prompt that makes ChatGPT run it on a schedule. The employee sends it; Louni confirms only when ChatGPT shows the scheduled task.</p>
+          <p class="quote"><b>Louni:</b> "Your Monday brief now runs itself."</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="leaders">
+      <p class="kicker">For the Head of AI</p>
+      <h2>Measure workflows that changed, not prompts typed.</h2>
+      <div class="leaders">
+        <ul class="facts">
+          <li><i class="dot"></i><div><b>Workflows moved off manual</b><span>Each recurring workflow moves from manual to AI-assisted to automated. Only what Louni observed in the employee's own work counts as verified.</span></div></li>
+          <li><i class="dot"></i><div><b>Skill coverage per team</b><span>Which teams have the skills of each stage of the learning path, from asking well to automating the routine, and who is missing which skill.</span></div></li>
+          <li><i class="dot"></i><div><b>Where to push next</b><span>One suggestion per team, from the gaps the coverage shows. Time saved is asked once per workflow and always labelled as self-reported.</span></div></li>
+        </ul>
+        <figure class="chart" aria-label="Example team dashboard: workflows moved off manual rising from 1 to 8 over a six-week pilot">
+          <div class="chart-h"><div><div class="lab">Workflows moved off manual, verified</div><div class="num">8<small>of 17</small></div></div><span class="tag">Example data</span></div>
+          <svg viewBox="0 0 480 170" role="presentation">
+            <g><line class="g" x1="24" x2="476" y1="150" y2="150"/><line class="g" x1="24" x2="476" y1="100" y2="100"/><line class="g" x1="24" x2="476" y1="50" y2="50"/>
+            <text class="t" x="16" y="154" text-anchor="end">0</text><text class="t" x="16" y="104" text-anchor="end">4</text><text class="t" x="16" y="54" text-anchor="end">8</text></g>
+            <g shape-rendering="crispEdges">
+              <rect class="b" x="58" y="137.5" width="48" height="12.5"/><rect class="b" x="106" y="125" width="44" height="25"/><rect class="b" x="150" y="112.5" width="70" height="37.5"/>
+              <rect class="b" x="220" y="100" width="54" height="50"/><rect class="b" x="274" y="87.5" width="80" height="62.5"/><rect class="b" x="354" y="75" width="36" height="75"/>
+              <rect class="b" x="390" y="75" width="60" height="75"/><rect class="b" x="450" y="62.5" width="12" height="87.5"/><rect class="b" x="462" y="50" width="14" height="100"/>
+              <rect class="a" x="390" y="137.5" width="60" height="12.5"/><rect class="a" x="450" y="125" width="26" height="25"/><rect class="a" x="462" y="112.5" width="14" height="37.5"/>
+            </g>
+            <text class="t" x="24" y="168">Week 1</text><text class="t" x="476" y="168" text-anchor="end">Today</text>
+          </svg>
+          <div class="feedrow"><span><b>Camille M.</b> automated <b>Weekly competitor brief</b> with Scheduled tasks</span><time>just now</time></div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <p class="kicker">Privacy, as built</p>
+      <h2>Progress, not surveillance.</h2>
+      <div class="privacy">
+        <div><b>Only the draft leaves the browser</b><p>The prompt being written is sent for feedback only while Coach is on, and it is not stored or logged.</p></div>
+        <div><b>The dashboard never shows conversations</b><p>It receives skill and workflow events: identifiers, counts and flags. No prompt or answer text, no screenshots.</p></div>
+        <div><b>Employees stay in control</b><p>Coach can be set to Auto, On demand (only when they click Louni) or Off, and paused for an hour or a day.</p></div>
+        <div><b>It shows, it does not click</b><p>Louni points and explains. The employee takes every action, and anything Louni wrote for them is marked as assisted.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="pilot" id="pilot">
+        <div>
+          <h2>Start with one team, for six weeks.</h2>
+          <p class="intro">We agree on what success means before we start, in your terms. No numbers promised up front.</p>
+          <div class="ctas"><a class="btn primary" href="#pilot">Request a pilot</a></div>
+          <p class="fine">For companies already on ChatGPT, from a few hundred people up.</p>
+        </div>
+        <ol>
+          <li><div><b>Pick one team of 15 to 30 people</b> that uses ChatGPT for recurring work.</div></li>
+          <li><div><b>List 5 to 10 recurring workflows</b> with the team lead before the pilot starts.</div></li>
+          <li><div><b>Agree the success criteria:</b> how many of those workflows move to AI-assisted or automated, and skill coverage per person at the end.</div></li>
+          <li><div><b>Review the results together</b> at week six, from the team dashboard.</div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="faq">
+      <p class="kicker">Questions</p>
+      <h2>What people ask first.</h2>
+      <div class="faq">
+        <details><summary>Will it interrupt people?</summary><p>Louni speaks only at a pause, never while someone types or while ChatGPT is writing an answer, and one suggestion at a time. Anything dismissed waits in its card and is not repeated.</p></details>
+        <details><summary>Does it do the work for them?</summary><p>No. It tells, then shows where; the employee does the action. A skill counts only on evidence in their own task.</p></details>
+        <details><summary>Does it work with ChatGPT Enterprise?</summary><p>The extension runs on chatgpt.com whatever the plan, and IT deploys it like any Chrome extension. Some features it teaches, such as Projects or Scheduled tasks, depend on your ChatGPT plan.</p></details>
+        <details><summary>How is it different from usage analytics?</summary><p>Usage analytics show how much people use ChatGPT. Louni shows which workflows changed and which skills each team is missing, and it coaches the change on real work.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#top"><svg class="px" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5" y="1" width="6" height="1" fill="#1E1B33"/><rect x="3" y="2" width="2" height="1" fill="#1E1B33"/><rect x="5" y="2" width="4" height="1" fill="#FFE6A0"/><rect x="9" y="2" width="2" height="1" fill="#A29BDB"/><rect x="11" y="2" width="2" height="1" fill="#1E1B33"/><rect x="2" y="3" width="1" height="1" fill="#1E1B33"/><rect x="3" y="3" width="1" height="1" fill="#FFE6A0"/><rect x="4" y="3" width="2" height="1" fill="#FFF6D6"/><rect x="6" y="3" width="4" height="1" fill="#FFE6A0"/><rect x="10" y="3" width="3" height="1" fill="#A29BDB"/><rect x="13" y="3" width="1" height="1" fill="#1E1B33"/><rect x="2" y="4" width="1" height="1" fill="#1E1B33"/><rect x="3" y="4" width="1" height="1" fill="#FFF6D6"/><rect x="4" y="4" width="6" height="1" fill="#FFE6A0"/><rect x="10" y="4" width="1" height="1" fill="#A29BDB"/><rect x="11" y="4" width="1" height="1" fill="#8C84CC"/><rect x="12" y="4" width="1" height="1" fill="#A29BDB"/><rect x="13" y="4" width="1" height="1" fill="#1E1B33"/><rect x="1" y="5" width="1" height="1" fill="#1E1B33"/><rect x="2" y="5" width="8" height="1" fill="#FFE6A0"/><rect x="10" y="5" width="1" height="1" fill="#A29BDB"/><rect x="11" y="5" width="1" height="1" fill="#8C84CC"/><rect x="12" y="5" width="2" height="1" fill="#A29BDB"/><rect x="14" y="5" width="1" height="1" fill="#1E1B33"/><rect x="1" y="6" width="1" height="1" fill="#1E1B33"/><rect x="2" y="6" width="8" height="1" fill="#FFE6A0"/><rect x="10" y="6" width="4" height="1" fill="#A29BDB"/><rect x="14" y="6" width="1" height="1" fill="#1E1B33"/><rect x="1" y="7" width="1" height="1" fill="#1E1B33"/><rect x="2" y="7" width="2" height="1" fill="#FFE6A0"/><rect x="4" y="7" width="1" height="1" fill="#1E1B33"/><rect x="5" y="7" width="3" height="1" fill="#FFE6A0"/><rect x="8" y="7" width="1" height="1" fill="#1E1B33"/><rect x="9" y="7" width="1" height="1" fill="#FFE6A0"/><rect x="10" y="7" width="4" height="1" fill="#A29BDB"/><rect x="14" y="7" width="1" height="1" fill="#1E1B33"/><rect x="1" y="8" width="1" height="1" fill="#1E1B33"/><rect x="2" y="8" width="2" height="1" fill="#FFE6A0"/><rect x="4" y="8" width="1" height="1" fill="#1E1B33"/><rect x="5" y="8" width="3" height="1" fill="#FFE6A0"/><rect x="8" y="8" width="1" height="1" fill="#1E1B33"/><rect x="9" y="8" width="1" height="1" fill="#FFE6A0"/><rect x="10" y="8" width="4" height="1" fill="#A29BDB"/><rect x="14" y="8" width="1" height="1" fill="#1E1B33"/><rect x="1" y="9" width="1" height="1" fill="#1E1B33"/><rect x="2" y="9" width="8" height="1" fill="#FFE6A0"/><rect x="10" y="9" width="2" height="1" fill="#A29BDB"/><rect x="12" y="9" width="1" height="1" fill="#8C84CC"/><rect x="13" y="9" width="1" height="1" fill="#A29BDB"/><rect x="14" y="9" width="1" height="1" fill="#1E1B33"/><rect x="1" y="10" width="1" height="1" fill="#1E1B33"/><rect x="2" y="10" width="8" height="1" fill="#FFE6A0"/><rect x="10" y="10" width="4" height="1" fill="#A29BDB"/><rect x="14" y="10" width="1" height="1" fill="#1E1B33"/><rect x="2" y="11" width="1" height="1" fill="#1E1B33"/><rect x="3" y="11" width="7" height="1" fill="#FFE6A0"/><rect x="10" y="11" width="2" height="1" fill="#8C84CC"/><rect x="12" y="11" width="1" height="1" fill="#A29BDB"/><rect x="13" y="11" width="1" height="1" fill="#1E1B33"/><rect x="2" y="12" width="1" height="1" fill="#1E1B33"/><rect x="3" y="12" width="7" height="1" fill="#FFE6A0"/><rect x="10" y="12" width="1" height="1" fill="#8C84CC"/><rect x="11" y="12" width="2" height="1" fill="#A29BDB"/><rect x="13" y="12" width="1" height="1" fill="#1E1B33"/><rect x="3" y="13" width="2" height="1" fill="#1E1B33"/><rect x="5" y="13" width="4" height="1" fill="#FFE6A0"/><rect x="9" y="13" width="2" height="1" fill="#A29BDB"/><rect x="11" y="13" width="2" height="1" fill="#1E1B33"/><rect x="5" y="14" width="6" height="1" fill="#1E1B33"/></svg>Louni</a>
+    <span>AI coaching inside ChatGPT. Built in Paris, 2026.</span>
+    <span>ChatGPT is a trademark of OpenAI. Louni is not affiliated with OpenAI.</span>
+  </footer>
+</div>
+</body>
+</html>
